@@ -1,0 +1,42 @@
+// C++ code
+//
+void setup()
+{
+  pinMode (7, OUTPUT);
+  pinMode (8, OUTPUT);
+  pinMode (9, OUTPUT);
+}
+
+void loop()
+{
+  //Enciende el led rojo
+  
+  digitalWrite(9, HIGH);// Enciende la luz rojita 
+  delay(9000);// Espera por 9000 milisegundos.
+  digitalWrite(9, LOW);// Apaga la Luz roja
+  delay(150);// Espera .15 milisegundos
+  
+  //Enciende el led verde
+  
+  digitalWrite(7, HIGH); // Enciende la luz verdecita.
+  delay(9000); // Espera por 9000 milisegundos.
+  
+  //Realiza la intermitencia o parpadeos
+  
+  for (int i= 0; i < 3; i++) {
+   digitalWrite(7, LOW); //Apaga el led
+   delay(400); // Espera por 0.40 segundos
+   digitalWrite(7, HIGH); //Enciende el led
+   delay(400); // Espera por 0.40 segundos
+  }
+  
+  //Apaga el led verde
+  digitalWrite(7, LOW);
+  delay(150); // Espera por 0.15 milisegundos.
+  
+  //Enciende el led Amarillo
+  digitalWrite(8, HIGH);// Enciende la luz amarilla 
+  delay(3000);// Espera por 3000 milisegundos.
+  digitalWrite(8, LOW);// Apaga la Luz amarilla
+  delay(150);// Espera .15 milisegundos
+}

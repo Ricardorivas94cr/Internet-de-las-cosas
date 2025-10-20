@@ -1,0 +1,42 @@
+// C++ code
+//
+
+int buzzer =13;//variable
+int gas = 0; //variable
+
+void setup()
+{
+  pinMode(gas, INPUT); // variable entrada
+  pinMode(buzzer, OUTPUT);// variable de salida
+  Serial.begin(9600);
+  pinMode(3, OUTPUT);//pines led
+  pinMode(4, OUTPUT);//pines led
+  pinMode(5, OUTPUT);//pines led
+}
+
+void loop()
+{
+  gas = analogRead (A5); // muestra el pin analogo y lo lee
+  Serial.println(gas);// muestra monitor en serie
+  
+ if (gas >= 600)// se activa si supera este valor
+ {
+  digitalWrite(buzzer, HIGH);
+  tone(buzzer, 400);//Suena a 400hz
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(3, HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(3, LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(4, 1);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(4, 0);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(5, HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(5, LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+ } else {
+   noTone(buzzer); //no se activa si no pasa del valor de 600
+ }
+}
